@@ -1,0 +1,29 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+><Dialog
+        id="idProcessOptionsDialog"
+        title="{i18n>textTitleFragmentProcessOptions}"
+        
+        >
+
+        <VBox class="sapUiSmallMargin">
+            <Button
+                id="idbtnStartResumeProcess"
+                text="{i18n>textButtonStartProcess}"
+                type="Emphasized"
+                icon="sap-icon://begin"
+                press=".onPressStartResumeProcess"/>
+                
+            <Button
+                id="idbtnChangeMeasure"
+                text="{i18n>textButtonChangeMeasure}"
+                icon="sap-icon://measure"
+                press=".onPressChangeMeasure"/>
+        </VBox>
+
+        <endButton>
+            <Button text="{i18n>textButtonCancel}" press=".onDialogClose"/>
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

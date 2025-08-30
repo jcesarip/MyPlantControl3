@@ -1,0 +1,44 @@
+<mvc:View controllerName="production.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    id="idViewLogin">
+   <Page
+        id="page"
+        title="{i18n>appTitle}"
+        
+    >
+        <content>
+            <Panel
+                headerText="{i18n>headerText}"
+                class="sapUiResponsiveMargin"
+                width="auto"
+                
+            >
+                <l:HorizontalLayout
+                    id="verticallayoutView"
+                    class="sapUiContentPadding"
+                >
+                    <Input
+                        id="userIdInput"
+                        type="Number"
+                        placeholder="{i18n>inputLogin}"
+                        valueLiveUpdate="true"
+                        maxLength="10"
+                        class="sapUiSmallMarginBottom"
+                        width="auto"/>
+                    <Button
+                        text="{i18n>accessButton}"
+                        press=".onLoginPress"
+                        icon="sap-icon://visits"
+                        ariaHasPopup="Dialog"
+                        width="150%"
+                        
+                    />
+                </l:HorizontalLayout>
+
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,10 @@
+<mvc:View controllerName="production.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Shell>
+    <App id="app">
+         <pages />
+    </App>
+    </Shell>
+</mvc:View>

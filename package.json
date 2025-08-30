@@ -1,0 +1,193 @@
+{
+  "name": "myPlantControl",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@cap-js/hana": "^2.1.1",
+    "@sap-cloud-sdk/connectivity": "^3",
+    "@sap-cloud-sdk/generator": "^4.0.2",
+    "@sap-cloud-sdk/http-client": "^3",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/cds": "^9",
+    "@sap/dev-cap-tools": "^1.47.10",
+    "@sap/ux-ui5-tooling": "^1.18.5",
+    "@ui5/cli": "^4.0.23",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.11.0",
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-productionreport": "cds watch --open productionreport/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "cds": {
+    "requires": {
+         "ProductionOrderVersion2": {
+        "kind": "odata-v2",
+        "model": "srv/external/ProductionOrderVersion2",
+        "[production]": {
+          "credentials": {
+            "destination": "INDUS_S4HANA_PUBLIC"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "csrf": true,
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata/sap/API_PRODUCTION_ORDER_2_SRV/",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+        "ProductionOrderConfirmation": {
+        "kind": "odata-v2",
+        "model": "srv/external/ProductionOrderConfirmation",
+        "[production]": {
+          "credentials": {
+            "destination": "INDUS_S4HANA_PUBLIC"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata/sap/API_PROD_ORDER_CONFIRMATION_2_SRV/",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "html5-runtime": true,
+      "portal": true,
+      "destinations": true,
+      "workzone": true,
+      "BusinessPartnerA2X": {
+        "kind": "odata-v2",
+        "model": "srv/external/BusinessPartnerA2X",
+        "[production]": {
+          "credentials": {
+            "path": "s4hanacloud/sap/opu/odata/sap/API_BUSINESS_PARTNER"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata/sap/API_BUSINESS_PARTNER",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "YY1_WORKCENTER_USER_CDS": {
+        "kind": "odata-v2",
+        "model": "srv/external/YY1_WORKCENTER_USER_CDS",
+        "[production]": {
+          "credentials": {
+            "destination": "BAS001_CUSTOMIZING_TENATSAML",
+            "path": "/sap/opu/odata/sap/YY1_WORKCENTER_USER_CDS"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata/sap/YY1_WORKCENTER_USER_CDS",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "WorkCenter": {
+        "kind": "odata",
+        "model": "srv/external/WorkCenter",
+        "[production]": {
+          "credentials": {
+            "path": "s4hanacloud/sap/opu/odata4/sap/api_work_center/srvd_a2x/sap/workcenter/0001"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata4/sap/api_work_center/srvd_a2x/sap/workcenter/0001",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "ProductMasterA2X": {
+        "kind": "odata-v2",
+        "model": "srv/external/ProductMasterA2X",
+        "[production]": {
+          "credentials": {
+            "path": "s4hanacloud/sap/opu/odata/sap/API_PRODUCT_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "https://my418413-api.s4hana.cloud.sap/sap/opu/odata/sap/API_PRODUCT_SRV",
+            "authentication": "BasicAuthentication",
+            "username": "TEST_COMMUNICATION",
+            "password": "bNglSqXYxXVCtxlAbZDDJJstrGFzAi{UuTgFi8Cc"
+          },
+          "destinationOptions": {
+            "selectionStrategy": "alwaysSubscriber",
+            "useCache": true
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      }
+    },
+    "sapux": [
+      "app/production"
+    ]
+  }
+}

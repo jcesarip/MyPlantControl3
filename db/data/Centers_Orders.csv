@@ -1,0 +1,7 @@
+to_center_WorkCenterID,to_employee_employeeID,to_printer_printerId,to_order_ManufacturingOrder,to_operation_OrderInternalBillOfOperations
+1001,80912417,P001,10000000,OI000
+1002,80111222,P002,10000000,OI001
+1001,80912417,P003,10000000,OI002
+1003,80912417,P004,10000001,OI003
+
+

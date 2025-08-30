@@ -1,0 +1,7 @@
+WorkCenterID,WorkCenterTypeCode,WorkCenter,Location
+1001,MALLA-ST,Centro Tejedoras Standart,Rute IT
+1002,S-MALLA,Centro Tejedoras Small,Sevilla
+1003,M-MALLA,Centro Tejedoras Medium,Murcia
+1004,DEVANADORAS,Centro Devanadoras,Barcelona
+1005,T-LINPIN1,Centro de Pintura1,Lucena
+1006,T-LINPIN2,Centro de Pintura2,Don Benito

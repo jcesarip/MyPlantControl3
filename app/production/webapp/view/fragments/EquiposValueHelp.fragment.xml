@@ -1,0 +1,17 @@
+<c:FragmentDefinition 
+xmlns="sap.m" 
+xmlns:c="sap.ui.core">
+	<SelectDialog
+		id="idDialogHelpMachines"
+		title="{i18n>textTitleFragmentWorkStations}"
+		items="{mDataOrders>/MachinesActivities}"
+		search=".onValueHelpSearch"
+        confirm="onSelectedMachineFailure"
+		cancel=".onValueHelpClose">
+		<StandardListItem
+	    	title="{mDataOrders>machineDescription}"
+			description="{mDataOrders>machineID}" 
+            press="onSelectedMachineFailure"
+             />
+	</SelectDialog>
+</c:FragmentDefinition>

@@ -1,0 +1,625 @@
+<mvc:View
+    controllerName="production.controller.ProductionOrders"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:upload="sap.m.upload"
+    xmlns="sap.uxap"
+    xmlns:u="sap.ui.unified"
+    id="idViewProductionOrders"
+>
+    <m:Page title="{i18n>appTitle}">
+        <ObjectPageLayout
+            id="idObjectPageLayout"
+            upperCaseAnchorBar="false"
+        >
+            <headerTitle>
+                <ObjectPageDynamicHeaderTitle id="iddinamicHeader1">
+                    <expandedHeading>
+                        <m:Title text="{i18n>titleHeadProductionOrders}" />
+                    </expandedHeading>
+                </ObjectPageDynamicHeaderTitle>
+            </headerTitle>
+
+            <headerContent>
+                <m:FlexBox
+                    wrap="Wrap"
+                    fitContainer="true"
+                >
+                    <m:Avatar
+                        src="./test-resources/sap/uxap/images/robot.png"
+                        class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                        displayShape="Square"
+                        displaySize="L"
+                    />
+
+                    <m:VBox id="idWorkCenterVBox" class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                        <m:Title
+                            text="{i18n>textWorkCenterName}"
+                            class="sapUiTinyMarginBottom"
+                        />
+                        <m:ObjectStatus
+                            text="{mDataOrders>WorkCenterTypeCode}"
+                            class="sapMObjectStatusLarge"
+                        />
+                    </m:VBox>
+
+                    <m:VBox id="idEmployeeVBox" class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                        <m:Title
+                            text="{i18n>textEmployeeName}"
+                            class="sapUiTinyMarginBottom"
+                        />
+                        <m:ObjectStatus
+                            text="{mDataOrders>firstName}"
+                            state="Success"
+                            class="sapMObjectStatusLarge"
+                        />
+                    </m:VBox>
+                </m:FlexBox>
+            </headerContent>
+
+            <sections>
+
+                <ObjectPageSection titleUppercase="false"
+                    title="{i18n>titlePageSectionOrderOperations}"
+                    id="idOrderOperationsObjectPageSection">
+                    <subSections>
+                        <ObjectPageSubSection title="{i18n>titleOrdersOperations}">
+                            <blocks>
+                                <m:Table
+                                    id="idOperationsOrdersTable"
+                                    headerText="{i18n>titleOrdersOperations}"
+                                    class="sapUiResponsiveMargin"
+                                    items="{
+                                      path: 'mDataOrders>/WorkCenters_ProductionOrdersView'
+                                    }"
+                                    width="auto"
+                                    growingThreshold="3"
+                                    growing="true"
+                                    mode="SingleSelectMaster"
+                                    selectionChange=".onSelectOrderOperation"
+                                    noDataText="{i18n>noDataTextOrderOperations}"
+                                >
+                                    <m:headerToolbar>
+
+                                        <m:OverflowToolbar>
+                                            <m:content>
+                                                <m:ToolbarSpacer />
+                                                <m:SearchField ariaLabelledBy="text1"
+                                                    search=".onFilterOrders"
+                                                    liveChange="onFilter">
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            maxWidth="200px" shrinkable="true"
+                                                            priority="NeverOverflow" />
+                                                    </m:layoutData>
+                                                </m:SearchField>
+                                                <m:ToolbarSeparator />
+                                                <m:Button
+                                                    id="idStartTimeButton"
+                                                    type="Accept"
+                                                    text="{i18n>textButtonStartTime}"
+                                                    icon="sap-icon://away"
+                                                    press=".onPressStartTime"
+                                                />
+                                                <m:Button
+                                                    id="idWMStorageButton"
+                                                    type="Attention"
+                                                    text="{i18n>textButtonWMStorage}"
+                                                    icon="sap-icon://retail-store"
+                                                    press=".onPressWmStorage"
+                                                />
+
+                                                <m:Button
+                                                    tooltip="{i18n>tootipTextProductionOrders}"
+                                                    icon="sap-icon://refresh"
+                                                    press=".onPressRefreshOrders"
+                                                />
+                                                <m:ToolbarSeparator />
+
+                                                <upload:ActionsPlaceholder id="idUploadFile"
+                                                    placeholderFor="UploadButtonPlaceholder" />
+
+                                                <m:Button
+                                                    id="idDownloadSelectedItem"
+                                                    text="Download"
+                                                    enabled="false"
+                                                    press=".onPressDownloadButton"
+                                                />
+
+                                                <m:Button
+                                                    id="idRemoveDocumentButton"
+                                                    text="Remove"
+                                                    press=".onRemoveButtonPress"
+                                                    enabled="false"
+                                                >
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            priority="AlwaysOverflow"
+                                                        />
+                                                    </m:layoutData>
+                                                </m:Button>
+                                                <m:Button
+                                                    id="renameButton"
+                                                    enabled="false"
+                                                    press=".onRenameDocument"
+                                                    text="Rename"
+                                                >
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            priority="AlwaysOverflow"
+                                                        />
+                                                    </m:layoutData>
+                                                </m:Button>
+
+                                            </m:content>
+                                        </m:OverflowToolbar>
+
+                                    </m:headerToolbar>
+
+
+                                    <m:columns>
+                                        <m:Column hAlign="Center">
+                                            <m:Text text="{i18n>columnTextProdOrder}"
+                                            />
+                                        </m:Column>
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+                                            <m:Text
+                                                text="{i18n>columnTextCodeMaterial}"
+                                            />
+                                        </m:Column>
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+                                            <m:Text
+                                                text="{i18n>columnTextDescripMatOperation}"
+                                            />
+                                        </m:Column>
+                                        <m:Column hAlign="Center">
+                                            <m:Text
+                                                text="{i18n>columnTextQuantity}"
+                                            />
+                                        </m:Column>
+                                        <m:Column
+                                            hAlign="Center">
+                                            <m:Text text="{i18n>columnTextPlannedStartDate}" />
+                                        </m:Column>
+                                        <m:Column hAlign="Center">
+                                            <m:Text text="{i18n>columnTextlannedStartTime}" />
+                                        </m:Column>
+
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Active" vAlign="Middle">
+                                            <m:cells>
+                                                <m:ObjectIdentifier
+                                                    title="{mDataOrders>ManufacturingOrder}"
+                                                    text="{mDataOrders>ManufacturingOrderOperation}"
+                                                />
+
+                                                <m:Text
+                                                    text="{mDataOrders>Material}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OrderLongText}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>TotalQuantity}"
+                                                />
+
+                                                <m:Text
+                                                    text="{mDataOrders>OpErlstSchedldExecStrtDte}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OpErlstSchedldExecStrtTme}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>ManufacturingOrderType}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>StorageLocation}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>Plant}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>MRPArea}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>MRPController}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>ProfitCenter}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>MfgOrderPlannedScrapQty}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OrderIntBillOfOperationsItem}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OrderInternalBillOfOperations}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OpPlannedTotalQuantity}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>MfgOrderOperationText}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>ProductionPlant}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>OperationControlProfile}"
+                                                />
+
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection>
+
+
+                <ObjectPageSection titleUppercase="false">
+                    <subSections>
+                        <ObjectPageSubSection title="{i18n>titleOperationControl}">
+                            <blocks>
+                                <m:Table
+                                    id="idMachineActivitiesLogTable"
+                                    headerText="{i18n>titleOperationControl}"
+                                    items="{mDataOrders>/MachinesActivityLogs}"
+                                    class="sapUiResponsiveMargin"
+                                    width="auto"
+                                    mode="SingleSelectMaster"
+                                    selectionChange=".onSelectMachineActivityLog"
+                                >
+                                    <m:headerToolbar>
+                                        <m:Toolbar>
+
+                                            <m:Button
+                                                id="idProductionEndButton"
+                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription"
+                                                text="{i18n>buttonTextProductionEnd}"
+                                                type="Ghost"
+                                                icon="sap-icon://machine"
+                                                press=".onPressAltaProduccion"
+                                            />
+                                            <m:Button
+                                                text="{i18n>buttonTextStopResume}"
+                                                type="Neutral"
+                                                icon="sap-icon://pending"
+                                                press=".onPressStopResume"
+                                            />
+                                            <m:Button
+                                                id="idFinalNotificationButton"
+                                                text="{i18n>buttonTextFinalNotification}"
+                                                type="Ghost"
+                                                icon="sap-icon://marketing-campaign"
+                                                press=".onPressNotiFinal"
+                                            />
+                                            <m:ToolbarSeparator />
+                                            <m:Button
+                                                text="{i18n>buttonTextMaintenanceAnnounce}"
+                                                type="Attention"
+                                                icon="sap-icon://notification-2"
+                                                press=".onPressAvisoMantenimiento"
+                                            />
+                                            <m:ToolbarSeparator />
+
+
+                                            <m:Button
+                                                id="idImprimirButton"
+                                                text="{i18n>buttonTextPrint}"
+                                                type="Ghost"
+                                                icon="sap-icon://print"
+                                                press=".onPressPrint"
+                                                width="10%"
+                                            />
+                                            <m:ToolbarSpacer />
+                                            <m:Label
+                                                text="{i18n>labelTextPrintNumber}"
+                                                labelFor="input-b"
+                                            />
+                                            <m:ToolbarSpacer />
+                                            <m:Input
+                                                id="idInputLabelNumber"
+                                                width="5%"
+                                            />
+                                            <m:ToolbarSpacer />
+                                            <m:Label
+                                                text="{i18n>labelTextPrintPaletUnit}"
+                                                labelFor="input-b"
+                                            />
+                                            <m:ToolbarSpacer />
+                                            <m:Input
+                                                id="idInputPaletNumber"
+                                                width="5%"
+                                            />
+
+                                        </m:Toolbar>
+                                    </m:headerToolbar>
+
+                                    <m:columns>
+                                        <m:Column hAlign="Center">
+
+                                            <m:Text text="{i18n>columnTextStatus}" />
+
+                                        </m:Column>
+
+
+                                        <m:Column hAlign="Center">
+                                            <m:Text
+                                                text="{i18n>columnTextMachineActivite}" />
+                                        </m:Column>
+
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="{i18n>columnTextProdOrder}" />
+
+                                        </m:Column>
+
+                                        <m:Column hAlign="Center">
+                                            <m:Text text="{i18n>columnTextDescripMatOperation}" />
+
+                                        </m:Column>
+
+                                        <m:Column minScreenWidth="Tablet"
+                                            demandPopin="true">
+                                            <m:Text text="{i18n>columnTextStarTime}" />
+
+                                        </m:Column>
+                                        <m:Column minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="{i18n>columnTextEndTime}" />
+
+                                        </m:Column>
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="{i18n>columnTextChangeFit}" />
+
+                                        </m:Column>
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="{i18n>columnTextTimeLabor}" />
+
+                                        </m:Column>
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="{i18n>columnTextTimeMachine}" />
+
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Active" vAlign="Middle">
+                                            <m:cells>
+                                                <m:ObjectStatus
+                                                    icon="{
+                                                        path: 'mDataOrders>status',
+                                                        formatter: '.formatter.formatStatusIcon'
+                                                    }"
+                                                    state="{
+                                                        path: 'mDataOrders>status',
+                                                        formatter: '.formatter.formatStatusState'
+                                                    }"
+                                                    text="{mDataOrders>status}"
+                                                />
+
+
+                                                <m:ObjectIdentifier
+                                                    text="{mDataOrders>machineID/machineID}"
+                                                />
+                                                <m:ObjectIdentifier
+                                                    title="{mDataOrders>manufacturingOrder}"
+                                                    text="{mDataOrders>orderOperation}"
+                                                />
+
+                                                <m:Text text="{mDataOrders>Material}"
+                                                />
+
+                                                <m:Text
+                                                    text="{mDataOrders>startTime}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>endTime}"
+                                                />
+                                                <m:Text text="{mDataOrders>changeFit}" />
+                                                <m:Text text="{mDataOrders>employeeTime}" />
+                                                <m:Text text="{mDataOrders>machineTime}" />
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </blocks>
+                        </ObjectPageSubSection>
+
+
+                    </subSections>
+                </ObjectPageSection>
+
+
+                <ObjectPageSection titleUppercase="false">
+                    <subSections>
+                        <ObjectPageSubSection title="Attachments">
+                            <blocks>
+                                <m:Table
+                                    id="idAttachmentsTable"
+                                    headerText="Documents"
+                                    items="{path: 'mDataOrders>Attachments', templateShareable: false}"
+                                    sticky="ColumnHeaders,HeaderToolbar"
+                                    width="auto"
+                                    mode="MultiSelect"
+                                    fixedLayout="false"
+                                    inset="true"
+                                    autoPopinMode="true"
+                                    hiddenInPopin="None"
+                                    selectionChange=".onSelectAttachmentsTable"
+                                >
+                                    <m:headerToolbar>
+                                        <m:OverflowToolbar>
+                                            <m:content>
+                                                <m:ToolbarSpacer />
+                                                <m:SearchField
+                                                    width="20%"
+                                                    liveChange="onSearchAttachmentField"
+                                                >
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            priority="NeverOverflow"
+                                                        />
+                                                    </m:layoutData>
+                                                </m:SearchField>
+                                                <m:Button
+                                                    id="idDownloadAttachmentButton"
+                                                    text="Download"
+                                                    enabled="false"
+                                                    press=".onDownloadFiles"
+                                                />
+                                                <u:FileUploader
+                                                    id="fileUploader"
+                                                    name="myFileUpload"
+                                                    uploadUrl="upload/"
+                                                    tooltip="Upload your file to the local server"
+                                                    uploadComplete="handleUploadComplete" />
+                                                <m:Button
+                                                    text="Upload File"
+                                                    press="handleUploadPress" />
+
+                                                <m:Button
+                                                    id="idRemoveAttachementButton"
+                                                    text="Remove"
+                                                    press="onRemoveButtonPress"
+                                                    enabled="false"
+                                                >
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            priority="AlwaysOverflow"
+                                                        />
+                                                    </m:layoutData>
+                                                </m:Button>
+                                                <m:Button
+                                                    id="idRenameAttachmentButton"
+                                                    enabled="false"
+                                                    press="onRenameDocument"
+                                                    text="Rename"
+                                                >
+                                                    <m:layoutData>
+                                                        <m:OverflowToolbarLayoutData
+                                                            priority="AlwaysOverflow"
+                                                        />
+                                                    </m:layoutData>
+                                                </m:Button>
+
+
+                                            </m:content>
+                                        </m:OverflowToolbar>
+                                    </m:headerToolbar>
+
+                                    <m:columns>
+                                     <m:Column hAlign="Center">
+
+                                            <m:Text text="Imagen" />
+
+                                        </m:Column>
+                                    
+                                    <m:Column hAlign="Center">
+
+                                            <m:Text text="File Name" />
+
+                                        </m:Column>
+
+
+                                        <m:Column hAlign="Center">
+                                            <m:Text
+                                                text="File Type" />
+                                        </m:Column>
+
+                                        <m:Column hAlign="Center" minScreenWidth="Tablet"
+                                            demandPopin="true">
+
+                                            <m:Text text="File Size" />
+
+                                        </m:Column>
+
+
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Active" vAlign="Middle">
+                                            <m:cells>
+
+                                                <m:ObjectIdentifier
+                                                    text="{mDataOrders>fileName}"
+                                                />
+                                                <m:ObjectIdentifier
+                                                    title="{mDataOrders>mimeType}"
+                                                />
+
+                                                <m:Text text="{mDataOrders>content}"
+                                                />
+
+                                                <m:HBox>
+                                                    <m:Image
+                                                        src="{mDataOrders>imageUrl}"
+                                                        class="sapMUSTItemImage sapMUSTItemIcon"
+                                                        visible="{= ${mDataOrders>imageUrl} !== undefined}"
+                                                    />
+                                                    <core:Icon
+                                                        src="{parts: ['mDataOrders>mediaType', 'mDataOrders>fileName'], formatter: '.getIconSrc' }"
+                                                        visible="{= ${mDataOrders>imageUrl} === undefined || ${mDataOrders>imageUrl} === '' }"
+                                                        class="sapMUSTItemImage sapMUSTItemIcon"
+                                                    />
+                                                    <m:VBox
+                                                        class="sapUiTinyMargin sapUiSmallMarginBegin"
+                                                    >
+                                                        <m:Link
+                                                            text="{mDataOrders>fileName}"
+                                                            press="onPressOpenPreview"
+                                                            class="sapUiTinyMarginBottom"
+                                                        />
+                                                        <m:Text text="{mDataOrders>documentType}" />
+                                                        <m:Text
+                                                            text="{parts: ['mDataOrders>fileSize'], formatter: '.getFileSizeWithUnits'}"
+                                                        />
+                                                    </m:VBox>
+                                                </m:HBox>
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </blocks>
+                        </ObjectPageSubSection>
+
+
+                    </subSections>
+                </ObjectPageSection>
+
+
+            </sections>
+        </ObjectPageLayout>
+
+        <m:footer>
+            <m:OverflowToolbar>
+
+                <m:Button
+                    id="messagePopoverBtn"
+                    icon="sap-icon://message-popup"
+                    type="{message>/type}"
+                    text="{message>/messageLength}"
+                    press=".onPresshandleMessagePopover"
+                    ariaHasPopup="Dialog"
+                />
+                <m:ToolbarSpacer />
+
+            </m:OverflowToolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>

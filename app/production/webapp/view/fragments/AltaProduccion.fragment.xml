@@ -1,0 +1,65 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+>
+    <Dialog
+        id="idAltaProduccionDialog"
+        title="{i18n>textTitleFragmentQuantDeclared}"
+    >
+
+        <VBox class="sapUiSmallMargin">
+
+            <Label
+                text="{i18n>textLabelNotifQuant}" />
+            <Input
+                id="idCantidadNotificarInput"
+                placeholder="{i18n>textInputNotifQuant}"
+                type="Number"
+                liveChange="onInputChangeQuantity"
+            />
+        </VBox>
+        <VBox class="sapUiSmallMargin">
+
+            <Label
+                text="{i18n>textLabelReject}" />
+            <Input
+                id="idRechazoInput"
+                placeholder="{i18n>textInputReject}"
+                type="Number"
+                liveChange="onInputYieldQuantity"
+            />
+        </VBox>
+
+        <VBox class="sapUiSmallMargin">
+            <CheckBox text="{i18n>textCheckBoxOverTime}"
+                id="idHorasExtraCheckBox" />
+            <CheckBox text="{i18n>textCheckBoxChangeConsumptions}"
+                id="idCheckboxCambiarConsumos"
+                select="onCambiarConsumosCheckBox" />
+        </VBox>
+
+        <VBox class="sapUiSmallMargin"
+            id="idCambiarConsumosOrden"
+            visible="false">
+            <Label text="{i18n>textLabelMatQuantity}" />
+            <Input id="idInputCantidadMaterial" type="Number" />
+
+
+            <Input id="idInputDescripcionMaterial" editable="false" />
+        </VBox>
+
+        <beginButton>
+            <Button
+                id="idConfirmButton"
+                text="{i18n>textButtonConfirm}"
+                type="Emphasized"
+                press=".onPressConfirmAltaProduccion" />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>textButtonCancel}"
+                press=".onPressCancelAltaProduccion" />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

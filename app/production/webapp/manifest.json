@@ -1,0 +1,175 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "production",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.0",
+      "toolsId": "53908578-48ab-4a5c-8a34-6c0f22818704"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/plant-control-user-srv/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0",
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.f": {},
+        "sap.ui.fl": {},
+        "sap.ui.mdc": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "production.i18n.i18n",
+          "supportedLocales": [
+            "",
+            "en",
+            "es"
+          ],
+          "fallbackLocale": ""
+        }
+      },
+      "mDataOrders": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "production.view",
+        "async": true,
+        "viewPath": "production.view",
+        "clearControlAggregation": false,
+        "bypassed": {
+          "target": "TargetNotFound"
+        }
+      },
+      "routes": [
+        {
+          "name": "RouteLogin",
+          "pattern": "",
+          "target": ["TargetLogin"]
+        },
+        {
+          "name": "RouteWorkStations",
+          "pattern": "RouteWorkStation/{employeeID}",
+          "target": ["TargetWorkStations"]
+        },
+        {
+          "name": "RouteProductionOrders",
+          "pattern": "RouteProductionOrders/{workCenterID}/{employeeID}",
+          "target": ["TargetProductionOrders"]
+        }
+      ],
+      "targets": {
+       "TargetLogin": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "idViewLogin",
+          "viewName": "Login",
+          "level": 1
+        },
+        "TargetWorkStations": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "idViewWorkStations",
+          "viewName": "WorkStations",
+          "level": 2
+        },
+        "TargetProductionOrders": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "idViewProductionOrders",
+          "viewName": "ProductionOrders",
+          "level": 3
+        },
+        "TargetNotFound": {
+          "viewType": "XML",
+          "transition": "show",
+          "clearControlAggregation": false,
+          "viewId": "idViewNotFound",
+          "viewName": "NotFound"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "production.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+>
+
+ <Dialog id="idCambiarConsumoDialog" title="{i18n>textTitleChangeconsumption}">
+        <VBox class="sapUiSmallMargin">
+            <Label text="{i18n>textLabelProductionOrder}"/>
+            <Text id="idNumOrden" 
+            text="{mDataOrders>/A_ProductionOrder_2/ManufacturingOrder}" />
+        </VBox>
+
+        <VBox class="sapUiSmallMargin">
+            <Label text="{i18n>textLabelMaterial}"/>
+            <Text id="idMaterial" text="{mDataOrders>/A_ProductionOrder_2/to_ProductionOrderItem/Material}" />
+        </VBox>
+
+        <VBox class="sapUiSmallMargin">
+            <Label text="{i18n>textLabelMaterialQuantity}"/>
+            <Input id="idCantidadMaterial" type="Number" placeholder="{i18n>textPlaceHolderAmountUsed}" />
+        </VBox>
+
+        <beginButton>
+            <Button text="{i18n>textButtonConfirm}" type="Emphasized" press=".onPressAceptarCambiarConsumo" />
+        </beginButton>
+
+        <endButton>
+            <Button text="{i18n>textButtonCancel}" press=".onPressCancelarCambiarConsumo" />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

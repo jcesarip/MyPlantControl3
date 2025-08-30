@@ -1,0 +1,74 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+    
+>
+    <Dialog
+        id="idAvisoMantenimientoDialog"
+        title="{i18n>textTitleDialogMaintenaceAnnonc}"
+    >
+
+        <VBox class="sapUiSmallMargin">
+            <Label
+                text="{i18n>textLabelMachine}" />
+            <Input
+                id="idInputEquipoDetenido"
+                class="sapUiSmallMarginBottom"
+                showValueHelp="true"
+                placeholder="{i18n>textPlaceHolderMachine}"
+                showSuggestion="true"
+                
+                valueHelpRequest=".onValueHelpRequest"
+                suggestionItems="{mDataOrders>/MachinesActivities}">
+                <suggestionItems>
+                    <c:Item text="{mDataOrders>machineDescription}" />
+                </suggestionItems>
+            </Input>
+        </VBox>
+        <VBox class="sapUiSmallMargin">
+
+            <Label
+                text="{i18n>textLabelShortDescription}" />
+            <Input
+                placeholder="{i18n>textPlaceHolderShorDescript}"
+                id="idInputDescripcionFailureShortText"
+                class="sapUiSmallMarginBottom"
+            />
+        </VBox>
+
+
+        <VBox class="sapUiSmallMargin">
+            <Label
+                text="{i18n>textLabelDetailDescription}" />
+
+            <TextArea id="idFailureDescriptionLongText"
+                placeholder="{i18n>textPlaceHolderLongDescription}"
+                showExceededText="true"
+                maxLength="80" width="100%"
+                class="sapUiSmallMarginBottom" />
+
+
+        </VBox>
+
+        <VBox class="sapUiSmallMargin">
+
+            <CheckBox id="idCheckboxMachineDown" text="{i18n>textCheckBoxStoppedeMachine}"
+                valueState="Information" />
+
+        </VBox>
+
+
+        <beginButton>
+            <Button
+                text="{i18n>textButtonConfirm}"
+                type="Emphasized"
+                press=".onPressConfirmAviso" />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="{i18n>textButtonCancel}"
+                press=".onPressCancelAviso" />
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>

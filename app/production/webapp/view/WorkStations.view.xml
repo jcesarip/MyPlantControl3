@@ -1,0 +1,145 @@
+<mvc:View
+    controllerName="production.controller.WorkStations"
+    xmlns="sap.uxap"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    id="idViewWorkStations"
+>
+    <m:Page title="{i18n>appTitle}">
+        <ObjectPageLayout
+            upperCaseAnchorBar="false"
+        >
+            <headerTitle>
+                <ObjectPageDynamicHeaderTitle>
+                    <expandedHeading>
+                        <m:Title text="{i18n>titleWorkCenters}" />
+                    </expandedHeading>
+                </ObjectPageDynamicHeaderTitle>
+            </headerTitle>
+
+            <headerContent>
+                <m:FlexBox
+                    wrap="Wrap"
+                    fitContainer="true"
+                >
+                    <m:Avatar
+                        src="./test-resources/sap/uxap/images/robot.png"
+                        class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                        displayShape="Square"
+                        displaySize="L"
+                    />
+
+                    <m:VBox class="sapUiSmallMargin" />
+
+                    <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                        <m:Title
+                            text="{i18n>textIDEmployee}"
+                            class="sapUiTinyMarginBottom"
+                        />
+                        <m:ObjectStatus
+                            text="{mDataOrders>employeeID}"
+                            state="None"
+                            class="sapMObjectStatusLarge"
+                            icon="sap-icon://biometric-thumb"
+                        />
+                    </m:VBox>
+
+                    <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                        <m:Title
+                            text="{i18n>textEmployeeName}"
+                            class="sapUiTinyMarginBottom"
+                        />
+                        <m:ObjectStatus
+                            text="{mDataOrders>fullname}"
+                            state="Success"
+                            icon="sap-icon://employee"
+                            class="sapMObjectStatusLarge"
+                        />
+                    </m:VBox>
+                </m:FlexBox>
+            </headerContent>
+
+            <sections>
+                <ObjectPageSection
+                    titleUppercase="false"
+                    title="{i18n>objectPageTileSection}"
+                >
+                    <subSections>
+                        <ObjectPageSubSection
+                            title="{i18n>titleTableWorkcentersInfo}"
+                            showTitle="false"
+                        >
+                            <blocks>
+                                <m:Table
+                                    id="idWorkCentersTable"
+                                    growing="true"
+                                    growingThreshold="5"
+                                    class="sapUiResponsiveMargin"
+                                    width="auto"
+                                    items="{mDataOrders>workerCenter}"
+                                
+                                >
+                                    <m:headerToolbar>
+                                        <m:Toolbar>
+                                            <m:ToolbarSpacer />
+                                            <m:SearchField
+                                                id="idSearchFieldWorkCenters"
+                                                placeholder="{i18n>textSearchWorkCenter}"
+                                                width="auto"
+                                                search=".onFilterCenters"
+                                            />
+                                        </m:Toolbar>
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:header>
+                                                <m:Text text="{i18n>textWorkCenterId}" />
+                                            </m:header>
+                                        </m:Column>
+                                        <m:Column>
+                                            <m:header>
+                                                <m:Text
+                                                    text="{i18n>textWorkCenterName}"
+                                                />
+                                            </m:header>
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem
+                                            type="Active"
+                                            press=".onPressWorkCenterListItem"
+                                        >
+                                            <m:cells>
+                                                <m:ObjectIdentifier
+                                                    title="{mDataOrders>to_center/WorkCenterID}"
+                                                />
+                                                <m:Text
+                                                    text="{mDataOrders>to_center/WorkCenterTypeCode}"
+                                                />
+                                            </m:cells>
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+                            </blocks>
+                        </ObjectPageSubSection>
+                    </subSections>
+                </ObjectPageSection>
+
+            </sections>
+        </ObjectPageLayout>
+
+        <m:footer>
+            <m:OverflowToolbar>
+                <m:Button
+                    id="idMessagePopoverBtn"
+                    icon="sap-icon://message-popup"
+                    type="{message>/type}"
+                    text="{message>/messageLength}"
+                    press=".handleMessagePopoverPress"
+                    ariaHasPopup="Dialog"
+                />
+            </m:OverflowToolbar>
+        </m:footer>
+    </m:Page>
+</mvc:View>

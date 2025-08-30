@@ -1,0 +1,29 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+    
+>
+<Dialog id="idStartTimeDialog" 
+        title="{i18n>textTitleFragmentStartTimeMachine}"
+        afterClose="onDialogClose">
+        <content>
+            <List id="idStartTimeList" 
+            mode="SingleSelectMaster" 
+            items="{mDataOrders>MachinesActivities}"
+            selectionChange=".onPressSelectMachinesActivities">
+                <items>
+                    <StandardListItem 
+                    title="{mDataOrders>machineID}"
+                    description="{mDataOrders>machineDescription}"
+                    type="Active">
+                    </StandardListItem>
+                </items>
+            </List>
+        </content>
+        <endButton>
+            <Button text="{i18n>textButtonCancel}" press=".onDialogClose"/>
+             
+        </endButton>
+        
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,23 @@
+<c:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:c="sap.ui.core"
+><Dialog
+        id="idChangeMeasureDialog"
+        title="{i18n>textTitleFragmentChangeMeasure}"
+        
+        >
+
+        <VBox class="sapUiSmallMargin">
+            <Input
+                id="idInputChangeMeasure"
+                tooltip="{i18n>textTitleFragmentChangeMeasure}"
+             
+                />
+ 
+        </VBox>
+
+        <endButton>
+            <Button text="{i18n>textButtonCancel}" press=".onDialogClose"/>
+        </endButton>
+    </Dialog>
+</c:FragmentDefinition>
